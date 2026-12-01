@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Sentient Project - Self-Aware AI Gateway</title>
+  <style>
+    :root {
+      --primary: #00bfa5;
+      --secondary: #0d94ff;
+      --dark: #1a202c;
+      --light: #f7fafc;
+      --gray: #a0aec0;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background-color: var(--light);
+      padding: 0;
+      margin: 0;
+    }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 4rem 0 3rem;
+      text-align: center;
+    }
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.9;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .btn {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    .btn:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0, 191, 165, 0.2);
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 4rem 0;
+    }
+    .feature {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+    .feature h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+    .footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 3rem 0;
+    }
+    .footer a {
+      color: white;
+      text-decoration: none;
+      margin: 0 1rem;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+      .subtitle {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>The Sentient Project</h1>
+      <p class="subtitle">A self-aware, 100% free-tier AI gateway for Cloudflare Workers that knows its own state: tracks quota per key, predicts exhaustion before it happens, adapts model choice from measured latency, detects anomalies, and alerts. Not a proxy — a nervous system.</p>
+      
+      <div class="hero">
+        <a href="https://github.com/kashyap-digital/sentient-gateway" class="btn" target="_blank" rel="noopener">
+          GitHub Repo
+        </a>
+        <a href="https://github.com/kashyap-digital/sentient-gateway/discussions" class="btn" target="_blank" rel="noopener">
+          Join Discussion
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="container">
+    <h2 style="text-align: center; margin: 3rem 0 2rem; color: var(--primary);">What makes this "sentient"?</h2>
+    
+    <div class="features">
+      <div class="feature">
+        <h3>Per-Key RPM Limits</h3>
+        <p>Every individual API key tracks its own requests-per-minute. The gateway knows exactly how close each key is to exhaustion.</p>
+      </div>
+      <div class="feature">
+        <h3>Predictive Exhaustion</h3>
+        <p>Forecasts when each key will run dry — minutes before it happens — so you can proactively switch providers.</p>
+      </div>
+      <div class="feature">
+        <h3>Adaptive Routing</h3>
+        <p>Learns provider latency & success rate in real-time, routing requests to the fastest, most reliable free path.</p>
+      </div>
+      <div class="feature">
+        <h3>Anomaly Detection</h3>
+        <p>Flags request spikes, error bursts, and IP floods in real-time with automated alerts.</p>
+      </div>
+      <div class="feature">
+        <h3>Budget Management</h3>
+        <p>Hard caps per key/provider; auto-downgrades models when budget nears to prevent exhaustion.</p>
+      </div>
+      <div class="feature">
+        <h3>Puter.js Frontier Fallback</h3>
+        <p>When free providers exhaust, routes to frontier models (gpt-6-luna, claude-opus-5-5, grok-4.3, etc.) via Puter.js.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <h2 style="text-align: center; margin: 3rem 0 2rem; color: var(--primary);">Architecture</h2>
+    <div style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
+      <pre style="background: #f0f4ff; padding: 1.5rem; border-radius: 8px; font-family: monospace; font-size: 0.9rem; overflow-x: auto;">
+┌─────────────┐     ┌─────────────────────────────────────────┐
+│   Client    │────▶│  Cloudflare Worker (The Sentient Project)│
+└─────────────┘     │  • Smart router                         │
+                    │  • Per-key quota tracker                │
+                    │  • Predictive exhaustion engine         │
+                    │  • Anomaly detector                     │
+                    │  • Semantic cache                       │
+                    │  • A/B test selector                    │
+                    └──────────────┬──────────────────────────┘
+                                   │ routes to
+                    ┌──────────────┼──────────────┬───────────┐
+                    ▼              ▼              ▼           ▼
+              ┌─────────┐    ┌──────────┐  ┌──────────┐ ┌─────────┐
+              │  NVIDIA │    │   Groq   │  │  Together│ │  Puter  │
+              │  (free) │    │  (free)  │  │  (free)  │ │ frontier│
+              └─────────┘    └──────────┘  └──────────┘ └─────────┘
+                    │
+                    └──────────────────────▶ Cloudflare KV (state + backup)
+            </pre>
+      </div>
+  </section>
+
+  <section class="container">
+    <h2 style="text-align: center; margin: 3rem 0 2rem; color: var(--primary);">Quick Start</h2>
+    <p>Deploy your own copy in 3 steps:</p>
+    <ol>
+      <li><strong>Configure</strong> your free provider keys in <code>.env.example</code></li>
+      <li><strong>Bundle & Deploy</strong> with <code>node scripts/deploy-and-backup.mjs</code></li>
+      <li><strong>Backup & Push</strong> with <code>node scripts/ship.mjs</code></li>
+    </ol>
+    <p>The gateway is 100% Cloudflare-resident — no server, no phone dependency, nothing to host yourself.</p>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 The Sentient Project. MIT licensed. 100% free-tier.</p>
+      <p>Powered by Cloudflare Workers, NVIDIA, Groq, Together AI, and Puter.js</p>
+      <div class="repo-stats" style="margin-top: 1.5rem;">
+        <a href="https://github.com/kashyap-digital/sentient-gateway" target="_blank" rel="noopener"> 
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="margin-right: 4px;">
+            <path d="M8 0C3.58 0 0 3.58 0 7c0 3.86 2.88 7 7 7s7-3.14 7-7c0-3.58-2.82-6.14-7-7z"/>
+          </svg>
+          View on GitHub
+        </a>
+        <a href="https://github.com/kashyap-digital/sentient-gateway/fork" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="margin-left: 8px; margin-right: 4px;">
+            <path d="M14 0v1a1 1 0 01-1 1h1v10a1 1 0 01-1 1H2a1 1 0 01-1-1V1a1 1 0 011-1h14a1 1 0 011 1v1H14a1 1 0 010 2z"/>
+          </svg>
+          Fork on GitHub
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
