@@ -5,221 +5,584 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Sentient Project - Self-Aware AI Gateway</title>
   <style>
-    :root {
-      --primary: #00bfa5;
-      --secondary: #0d94ff;
-      --dark: #1a202c;
-      --light: #f7fafc;
-      --gray: #a0aec0;
-    }
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
+    :root {
+      --bg: #0a0b12;
+      --surface: #131622;
+      --surface-hover: #1c2030;
+      --text: #f3f4f6;
+      --text-muted: #94a3b8;
+      --primary-start: #8b5cf6;
+      --primary-end: #06b6d4;
+      --accent: #8b5cf6;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      color: var(--dark);
-      background-color: var(--light);
-      padding: 0;
-      margin: 0;
     }
+
     .container {
-      width: 100%;
-      max-width: 1200px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 0 2rem;
+      padding: 0 1.5rem;
     }
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+
+    /* Top meta bar */
+    .meta-bar {
+      background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+      padding: 1.5rem 2rem;
       color: white;
-      padding: 4rem 0 3rem;
-      text-align: center;
     }
-    h1 {
-      font-size: 3.5rem;
-      margin-bottom: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      font-size: 1.5rem;
-      max-width: 700px;
-      margin: 0 auto;
-      opacity: 0.9;
-    }
-    .hero {
+
+    .meta-bar .row {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 2rem;
-      margin-top: 3rem;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
     }
-    .btn {
-      background: white;
-      color: var(--primary);
-      border: 2px solid var(--primary);
-      padding: 1rem 2rem;
+
+    .meta-bar .dot {
+      width: 10px;
+      height: 10px;
+      background: #10b981;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .meta-bar .text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-bar .contact {
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .meta-bar .contact a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .meta-bar .contact .external {
+      font-size: 0.75rem;
+    }
+
+    /* Header */
+    header {
+      padding: 3rem 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .logo-text {
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .menu-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4rem 0 3rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 0.75rem 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero-badge .sparkle {
+      font-size: 1.1rem;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+      color: white;
+      padding: 1.25rem 2rem;
       border-radius: 50px;
       font-size: 1.1rem;
       font-weight: 600;
       text-decoration: none;
-      transition: all 0.3s ease;
-      display: inline-block;
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
     }
-    .btn:hover {
-      background: var(--primary);
-      color: white;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 20px rgba(0, 191, 165, 0.2);
+
+    .cta-btn .arrow {
+      font-size: 1.2rem;
     }
+
+    /* Feature pills */
+    .pills {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 3rem 0 2rem;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.75rem 1.25rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    /* Feature grid */
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin: 4rem 0;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0 4rem;
     }
-    .feature {
-      background: white;
-      border-radius: 12px;
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       padding: 2rem;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
-    .feature h3 {
-      color: var(--primary);
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+      opacity: 0.5;
+    }
+
+    .feature-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .badge-sm {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    /* Live routing badge */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(16, 185, 129, 0.1);
+      color: #10b981;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      margin-bottom: 2rem;
+    }
+
+    .live-badge .dot {
+      width: 10px;
+      height: 10px;
+      background: #10b981;
+      border-radius: 50%;
+    }
+
+    /* Visual diagram */
+    .diagram {
+      text-align: center;
+      padding: 4rem 0;
+      position: relative;
+    }
+
+    .circuit {
+      width: 260px;
+      height: 260px;
+      border: 2px solid rgba(139, 92, 246, 0.3);
+      border-radius: 50%;
+      position: relative;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .circuit-core {
+      width: 56px;
+      height: 56px;
+      background: #06b6d4;
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+    }
+
+    .circuit-core::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .circuit-node {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--surface);
+      border: 2px solid var(--primary-start);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-start);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .circuit-node:nth-child(1) { top: 0; left: 50%; transform: translate(-50%, -50%); }
+    .circuit-node:nth-child(2) { top: 50%; right: 0; transform: translate(50%, -50%); }
+    .circuit-node:nth-child(3) { bottom: 0; left: 50%; transform: translate(-50%, 50%); }
+    .circuit-node:nth-child(4) { top: 50%; left: 0; transform: translate(-50%, -50%); }
+
+    .diagram-label {
+      margin-top: 1rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .diagram-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Smart failover */
+    .failover-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 480px;
+      margin: 0 auto 4rem;
+    }
+
+    .failover-tag {
+      color: #06b6d4;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
       margin-bottom: 1rem;
-      font-size: 1.5rem;
+      display: block;
     }
-    .footer {
-      background: var(--dark);
+
+    .failover-text {
+      font-size: 1.15rem;
+      line-height: 1.7;
+    }
+
+    /* Install section */
+    .install-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 4rem;
+    }
+
+    .install-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .install-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .install-dot.red { background: #ef4444; }
+    .install-dot.yellow { background: #eab308; }
+    .install-dot.green { background: #22c55e; }
+
+    .install-tabs {
+      display: flex;
+      gap: 0.25rem;
+      margin-left: auto;
+    }
+
+    .install-tab {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .install-tab.active {
+      background: white;
+      color: var(--bg);
+    }
+
+    .install-body {
+      padding: 1.5rem;
+      font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .install-copy {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
       color: white;
-      text-align: center;
-      padding: 3rem 0;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
-    .footer a {
+
+    /* Footer */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .github-link {
       color: white;
       text-decoration: none;
-      margin: 0 1rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
     }
-    .footer a:hover {
+
+    .github-link:hover {
       text-decoration: underline;
     }
-    @media (max-width: 768px) {
+
+    @media (max-width: 640px) {
       h1 {
         font-size: 2.5rem;
       }
-      .subtitle {
-        font-size: 1.2rem;
+      .circuit {
+        width: 200px;
+        height: 200px;
+      }
+      .features {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <h1>The Sentient Project</h1>
-      <p class="subtitle">A self-aware, 100% free-tier AI gateway for Cloudflare Workers that knows its own state: tracks quota per key, predicts exhaustion before it happens, adapts model choice from measured latency, detects anomalies, and alerts. Not a proxy — a nervous system.</p>
-      
-      <div class="hero">
-        <a href="https://github.com/kashyap-digital/sentient-gateway" class="btn" target="_blank" rel="noopener">
-          GitHub Repo
-        </a>
-        <a href="https://github.com/kashyap-digital/sentient-gateway/discussions" class="btn" target="_blank" rel="noopener">
-          Join Discussion
-        </a>
-      </div>
+
+  <div class="meta-bar">
+    <div class="row">
+      <span class="dot"></span>
+      <span class="text">Built for Coding Agents & IDEs</span>
+      <span class="dot"></span>
+      <span class="text">Code with NO LIMITS</span>
+      <span class="dot"></span>
+      <span class="text">No Quota Exhaustion</span>
     </div>
+    <div class="contact">
+      Contact: <a href="mailto:xyro-nyx@proton.me">xyro-nyx@proton.me</a> <span class="external">↗</span>
+    </div>
+  </div>
+
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">S</div>
+      <div class="logo-text">SENTIENT GATEWAY</div>
+    </a>
+    <a href="https://github.com/kashyap-digital/sentient-gateway" class="menu-btn" target="_blank" rel="noopener">Menu</a>
   </header>
 
-  <section class="container">
-    <h2 style="text-align: center; margin: 3rem 0 2rem; color: var(--primary);">What makes this "sentient"?</h2>
-    
-    <div class="features">
-      <div class="feature">
-        <h3>Per-Key RPM Limits</h3>
-        <p>Every individual API key tracks its own requests-per-minute. The gateway knows exactly how close each key is to exhaustion.</p>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="sparkle">✦</span>
+        FOR CODING AGENTS & IDEs
       </div>
-      <div class="feature">
-        <h3>Predictive Exhaustion</h3>
-        <p>Forecasts when each key will run dry — minutes before it happens — so you can proactively switch providers.</p>
-      </div>
-      <div class="feature">
-        <h3>Adaptive Routing</h3>
-        <p>Learns provider latency & success rate in real-time, routing requests to the fastest, most reliable free path.</p>
-      </div>
-      <div class="feature">
-        <h3>Anomaly Detection</h3>
-        <p>Flags request spikes, error bursts, and IP floods in real-time with automated alerts.</p>
-      </div>
-      <div class="feature">
-        <h3>Budget Management</h3>
-        <p>Hard caps per key/provider; auto-downgrades models when budget nears to prevent exhaustion.</p>
-      </div>
-      <div class="feature">
-        <h3>Puter.js Frontier Fallback</h3>
-        <p>When free providers exhaust, routes to frontier models (gpt-6-luna, claude-opus-5-5, grok-4.3, etc.) via Puter.js.</p>
-      </div>
+      <h1>Code with <span>NO</span> LIMITS.</h1>
+      <p class="hero-sub">Sentient Gateway is made for coding agents and IDEs. Route your agent through one gateway, auto-switch providers when quota runs out, and keep coding — no stops, no limits, no surprise bills.</p>
+      <a href="#" class="cta-btn">Start Coding Unlimited <span class="arrow">→</span></a>
+    </section>
+
+    <div class="pills">
+      <span class="pill">No Quota Exhaustion</span>
+      <span class="pill">Unlimited Coding</span>
+      <span class="pill">Any IDE</span>
+      <span class="pill">Auto-Failover</span>
     </div>
-  </section>
 
-  <section class="container">
-    <h2 style="text-align: center; margin: 3rem 0 2rem; color: var(--primary);">Architecture</h2>
-    <div style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
-      <pre style="background: #f0f4ff; padding: 1.5rem; border-radius: 8px; font-family: monospace; font-size: 0.9rem; overflow-x: auto;">
-┌─────────────┐     ┌─────────────────────────────────────────┐
-│   Client    │────▶│  Cloudflare Worker (The Sentient Project)│
-└─────────────┘     │  • Smart router                         │
-                    │  • Per-key quota tracker                │
-                    │  • Predictive exhaustion engine         │
-                    │  • Anomaly detector                     │
-                    │  • Semantic cache                       │
-                    │  • A/B test selector                    │
-                    └──────────────┬──────────────────────────┘
-                                   │ routes to
-                    ┌──────────────┼──────────────┬───────────┐
-                    ▼              ▼              ▼           ▼
-              ┌─────────┐    ┌──────────┐  ┌──────────┐ ┌─────────┐
-              │  NVIDIA │    │   Groq   │  │  Together│ │  Puter  │
-              │  (free) │    │  (free)  │  │  (free)  │ │ frontier│
-              └─────────┘    └──────────┘  └──────────┘ └─────────┘
-                    │
-                    └──────────────────────▶ Cloudflare KV (state + backup)
-            </pre>
+    <section class="features">
+      <div class="feature-card">
+        <span class="badge-sm">Quota Rescue</span>
+        <h3>No caps</h3>
+        <p>Route through one gateway, auto-switch providers when quota runs out.</p>
       </div>
-  </section>
-
-  <section class="container">
-    <h2 style="text-align: center; margin: 3rem 0 2rem; color: var(--primary);">Quick Start</h2>
-    <p>Deploy your own copy in 3 steps:</p>
-    <ol>
-      <li><strong>Configure</strong> your free provider keys in <code>.env.example</code></li>
-      <li><strong>Bundle & Deploy</strong> with <code>node scripts/deploy-and-backup.mjs</code></li>
-      <li><strong>Backup & Push</strong> with <code>node scripts/ship.mjs</code></li>
-    </ol>
-    <p>The gateway is 100% Cloudflare-resident — no server, no phone dependency, nothing to host yourself.</p>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <p>&copy; 2026 The Sentient Project. MIT licensed. 100% free-tier.</p>
-      <p>Powered by Cloudflare Workers, NVIDIA, Groq, Together AI, and Puter.js</p>
-      <div class="repo-stats" style="margin-top: 1.5rem;">
-        <a href="https://github.com/kashyap-digital/sentient-gateway" target="_blank" rel="noopener"> 
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="margin-right: 4px;">
-            <path d="M8 0C3.58 0 0 3.58 0 7c0 3.86 2.88 7 7 7s7-3.14 7-7c0-3.58-2.82-6.14-7-7z"/>
-          </svg>
-          View on GitHub
-        </a>
-        <a href="https://github.com/kashyap-digital/sentient-gateway/fork" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="margin-left: 8px; margin-right: 4px;">
-            <path d="M14 0v1a1 1 0 01-1 1h1v10a1 1 0 01-1 1H2a1 1 0 01-1-1V1a1 1 0 011-1h14a1 1 0 011 1v1H14a1 1 0 010 2z"/>
-          </svg>
-          Fork on GitHub
-        </a>
+      <div class="feature-card">
+        <span class="badge-sm">Unlimited Coding</span>
+        <h3>All day</h3>
+        <p>Keep coding without hitting provider limits or surprise bills.</p>
       </div>
+    </section>
+
+    <div class="live-badge">
+      <span class="dot"></span>
+      Live Routing • <10ms
     </div>
+
+    <section class="diagram">
+      <div class="circuit">
+        <div class="circuit-core"></div>
+        <div class="circuit-node">1</div>
+        <div class="circuit-node">2</div>
+        <div class="circuit-node">3</div>
+        <div class="circuit-node">4</div>
+      </div>
+      <div class="diagram-label">SENTIENT GATEWAY • LIVE</div>
+    </section>
+
+    <section class="failover-card">
+      <span class="failover-tag">SMART FAILOVER</span>
+      <p class="failover-text">If quota runs out, your agent switches instantly.</p>
+    </section>
+
+    <section class="install-card">
+      <div class="install-header">
+        <div class="install-dot red"></div>
+        <div class="install-dot yellow"></div>
+        <div class="install-dot green"></div>
+        <div class="install-tabs">
+          <span class="install-tab active">Npm</span>
+          <span class="install-tab">Docker</span>
+          <span class="install-tab">Curl</span>
+        </div>
+        <span class="install-copy">Copy</span>
+      </div>
+      <div class="install-body">
+        $ npm install<br>
+        $ npx sentient-gateway start
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2026 The Sentient Project. MIT licensed.</p>
+    <p>View on GitHub <a href="https://github.com/kashyap-digital/sentient-gateway" class="github-link" target="_blank" rel="noopener">kashyap-digital/sentient-gateway →</a></p>
   </footer>
+
 </body>
 </html>
