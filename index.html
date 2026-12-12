@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sentient Gateway — Zero-Pause Free AI Inference API &amp; Cross-Platform Router</title>
-  <meta name="description" content="100% free-tier AI inference gateway for Cloudflare Workers, Docker, Linux, macOS, Windows, and Raspberry Pi. Compatible with OpenCode, Claude Code, Codex, Cline &amp; MCP with automatic quota auto-swapping, Warm-Baton headroom spreading, canary recovery, and stream continuation shielding.">
-  <meta name="keywords" content="free ai inference, free llm api, cloudflare workers ai, docker llm gateway, raspberry pi ai gateway, sentient gateway, ai gateway, free llm router, opencode, claude code, codex, mcp server, openrouter free, groq router, xyro nyx">
+  <meta name="description" content="100% free-tier AI inference gateway for Cloudflare Workers, Docker, Linux, macOS, Windows, Raspberry Pi, and Termux (Android). Compatible with OpenCode, Claude Code, Codex, Cline &amp; MCP.">
+  <meta name="keywords" content="free ai inference, free llm api, cloudflare workers ai, docker llm gateway, raspberry pi ai gateway, termux ai gateway, sentient gateway, ai gateway, free llm router, opencode, claude code, codex, mcp server, xyro nyx">
   <meta name="author" content="Xyro Nyx (The Sentient Project)">
   <link rel="canonical" href="https://thesentientproject.github.io/">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
     "@type": "SoftwareApplication",
     "name": "Sentient Gateway",
     "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Cloudflare Workers, Linux, macOS, Windows, Docker, Raspberry Pi",
+    "operatingSystem": "Cloudflare Workers, Linux, macOS, Windows, Docker, Raspberry Pi, Android (Termux)",
     "softwareVersion": "2.1.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://thesentientproject.github.io/",
@@ -90,7 +90,7 @@
     <div class="items">
       <span>100% Free-Only Policy</span>
       <span>•</span>
-      <span>Linux · macOS · Windows · Docker · Raspberry Pi · Cloudflare Workers</span>
+      <span>Linux · macOS · Windows · Docker · Raspberry Pi · Termux · Cloudflare Workers</span>
     </div>
     <div><a href="https://github.com/xyro-nyx/sentient-gateway">github.com/xyro-nyx/sentient-gateway ↗</a></div>
   </div>
@@ -107,7 +107,7 @@
     <section class="hero">
       <div class="hero-badge">✦ ZERO-PAUSE FREE AI GATEWAY · CROSS-PLATFORM &amp; EDGE</div>
       <h1>Code with <span>NO</span> LIMITS.</h1>
-      <p class="hero-sub">Sentient Gateway unifies 20+ free-tier AI providers behind OpenAI, Anthropic, Responses, and MCP protocols—deployable on <strong>Cloudflare Workers</strong>, <strong>Docker</strong>, <strong>Linux</strong>, <strong>macOS</strong>, <strong>Windows</strong>, and <strong>Raspberry Pi</strong> with zero external dependencies.</p>
+      <p class="hero-sub">Sentient Gateway unifies 20+ free-tier AI providers behind OpenAI, Anthropic, Responses, and MCP protocols—deployable on <strong>Cloudflare Workers</strong>, <strong>Docker</strong>, <strong>Linux</strong>, <strong>macOS</strong>, <strong>Windows</strong>, <strong>Raspberry Pi</strong>, and <strong>Termux (Android)</strong> with zero external dependencies.</p>
       <div class="cta-row">
         <a href="https://github.com/xyro-nyx/sentient-gateway" class="cta-btn">Deploy Sentient Gateway →</a>
         <a href="https://github.com/xyro-nyx/sentient-gateway/releases" class="sec-btn">v2.1.0 Releases</a>
@@ -148,8 +148,8 @@
       </div>
       <div class="feature-card">
         <span class="badge-sm">Deploy Anywhere</span>
-        <h3>Docker, Desktop, Pi &amp; Edge</h3>
-        <p>Zero third-party npm packages on Node.js 18+. Ships with multi-arch <code>Dockerfile</code> (<code>amd64</code>/<code>arm64</code>/<code>armv7</code>), Windows/macOS CLI setup, and Linux/Raspberry Pi <code>systemd</code> unit.</p>
+        <h3>Docker, Desktop, Pi, Termux &amp; Edge</h3>
+        <p>Zero third-party npm packages on Node.js 18+. Ships with multi-arch <code>Dockerfile</code>, Windows/macOS CLI setup, Termux:Boot script &amp; pure-Node Cloudflare deployer (no <code>wrangler</code> binary needed), and Linux/Pi <code>systemd</code> unit.</p>
       </div>
       <div class="feature-card">
         <span class="badge-sm">Persistent State</span>
@@ -165,8 +165,9 @@
           <button class="install-tab active" onclick="showTab(0)">Docker</button>
           <button class="install-tab" onclick="showTab(1)">Linux / macOS / RPi</button>
           <button class="install-tab" onclick="showTab(2)">Windows</button>
-          <button class="install-tab" onclick="showTab(3)">Cloudflare Workers</button>
-          <button class="install-tab" onclick="showTab(4)">Curl / Autopilot</button>
+          <button class="install-tab" onclick="showTab(3)">Termux (Android)</button>
+          <button class="install-tab" onclick="showTab(4)">Cloudflare Workers</button>
+          <button class="install-tab" onclick="showTab(5)">Curl / Autopilot</button>
         </div>
         <button class="install-copy" id="copyBtn" onclick="copySnippet()">Copy</button>
       </div>
@@ -181,6 +182,7 @@
       "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\ncp .env.example .env\ndocker compose up -d --build",
       "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup\nHOST=0.0.0.0 PORT=8787 npm run serve",
       "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup\n$env:HOST=\"127.0.0.1\"; $env:PORT=\"8787\"; npm run serve",
+      "pkg install -y nodejs git\ngit clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup && npm run serve\n# Deploy to Cloudflare from Termux without wrangler native binaries:\nnpm run deploy:cf",
       "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup\nnpm run deploy:cf",
       "curl https://YOUR-GATEWAY-URL/v1/chat/completions \\\n  -H \"Authorization: Bearer YOUR_GATEWAY_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\":\"gateway-coder\",\"messages\":[{\"role\":\"user\",\"content\":\"Write a TypeScript retry helper\"}]}'\n\n# Sync OpenCode automatically:\nnode scripts/model-autopilot.mjs --canary --sync-opencode"
     ];
