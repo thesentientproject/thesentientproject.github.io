@@ -8,12 +8,19 @@
   <meta name="description" content="100% free-tier AI inference gateway for Cloudflare Workers, Docker, Linux, macOS, Windows, Raspberry Pi, and Termux (Android). Compatible with OpenCode, Claude Code, Codex, Cline &amp; MCP.">
   <meta name="keywords" content="free ai inference, free llm api, cloudflare workers ai, docker llm gateway, raspberry pi ai gateway, termux ai gateway, sentient gateway, ai gateway, free llm router, opencode, claude code, codex, mcp server, xyro nyx">
   <meta name="author" content="Xyro Nyx (The Sentient Project)">
+  <meta name="theme-color" content="#0a0b12">
   <link rel="canonical" href="https://thesentientproject.github.io/">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/avatar-dark.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Sentient Gateway — Zero-Pause Free AI Inference API">
-  <meta property="og:description" content="Deploy everywhere (Cloudflare Workers, Docker, Linux, macOS, Windows, Raspberry Pi). Route OpenCode, Claude Code, Codex &amp; MCP through one resilient free-tier gateway.">
+  <meta property="og:description" content="Deploy everywhere (Cloudflare Workers, Docker, Linux, macOS, Windows, Raspberry Pi, Termux). Route OpenCode, Claude Code, Codex &amp; MCP through one resilient free-tier gateway.">
   <meta property="og:url" content="https://thesentientproject.github.io/">
+  <meta property="og:image" content="https://thesentientproject.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://thesentientproject.github.io/assets/og-image.png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -24,6 +31,7 @@
     "softwareVersion": "2.1.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://thesentientproject.github.io/",
+    "image": "https://thesentientproject.github.io/assets/og-image.png",
     "codeRepository": "https://github.com/xyro-nyx/sentient-gateway",
     "author": {
       "@type": "Person",
@@ -33,7 +41,8 @@
     "publisher": {
       "@type": "Organization",
       "name": "The Sentient Project",
-      "url": "https://github.com/thesentientproject"
+      "url": "https://github.com/thesentientproject",
+      "logo": "https://thesentientproject.github.io/assets/avatar-dark.png"
     }
   }
   </script>
@@ -46,26 +55,29 @@
       --border: rgba(255, 255, 255, 0.08);
     }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 1.5rem; }
     .meta-bar { background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); padding: 0.85rem 1.5rem; color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; font-size: 0.88rem; font-weight: 600; }
     .meta-bar .items { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
     .meta-bar a { color: white; text-decoration: none; }
-    header { max-width: 1040px; margin: 0 auto; padding: 2rem 1.5rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    header { max-width: 1060px; margin: 0 auto; padding: 1.75rem 1.5rem 0.75rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
     .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
-    .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: white; }
-    .logo-text { font-size: 0.85rem; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
+    .logo-img { width: 42px; height: 42px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.14); object-fit: cover; display: block; }
+    .logo-text { font-size: 0.9rem; letter-spacing: 0.08em; color: #e2e8f0; font-weight: 800; }
     nav { display: flex; gap: 0.65rem; flex-wrap: wrap; }
     .nav-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.55rem 1rem; border-radius: 10px; font-size: 0.9rem; text-decoration: none; font-weight: 600; }
     .nav-btn:hover { background: var(--surface-hover); }
-    .hero { padding: 3.25rem 0 2rem; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 50px; padding: 0.5rem 1.15rem; margin-bottom: 1.4rem; font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
-    h1 { font-size: clamp(2.4rem, 6.5vw, 4.3rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.2rem; line-height: 1.08; }
+    .hero { padding: 2.75rem 0 1.5rem; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.75fr); gap: 2.25rem; align-items: center; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-top: 2rem; } .hero-brand { max-width: 300px; margin: 0 auto; } }
+    .hero-brand { background: radial-gradient(circle at 50% 42%, rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.1) 55%, rgba(19, 22, 34, 0.96) 100%); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 24px; padding: 1.75rem; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
+    .hero-brand img { width: 100%; max-width: 240px; height: auto; display: block; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 50px; padding: 0.5rem 1.15rem; margin-bottom: 1.25rem; font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.1rem; line-height: 1.08; }
     h1 span { background: linear-gradient(135deg, #8b5cf6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-sub { font-size: 1.12rem; color: var(--text-muted); max-width: 760px; margin-bottom: 1.9rem; }
-    .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
-    .cta-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); color: white; padding: 0.9rem 1.65rem; border-radius: 50px; font-size: 0.98rem; font-weight: 700; text-decoration: none; }
-    .sec-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); color: white; padding: 0.9rem 1.4rem; border-radius: 50px; font-size: 0.96rem; font-weight: 600; text-decoration: none; }
-    .pills { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 2rem 0; }
+    .hero-sub { font-size: 1.08rem; color: var(--text-muted); max-width: 680px; margin-bottom: 1.8rem; }
+    .cta-row { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); color: white; padding: 0.9rem 1.6rem; border-radius: 50px; font-size: 0.98rem; font-weight: 700; text-decoration: none; }
+    .sec-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); color: white; padding: 0.9rem 1.35rem; border-radius: 50px; font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+    .pills { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 1.75rem 0; }
     .pill { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.86rem; font-weight: 500; }
     .section-title { font-size: 1.4rem; font-weight: 700; margin: 1.5rem 0 1rem; letter-spacing: -0.02em; }
     .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.15rem; margin: 1rem 0 2.75rem; }
@@ -83,6 +95,8 @@
     .install-body { padding: 1.25rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; overflow-x: auto; white-space: pre; color: #e2e8f0; }
     footer { padding: 2.25rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.9rem; }
     footer a { color: white; text-decoration: none; font-weight: 600; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; color: #e2e8f0; font-weight: 700; }
+    .footer-brand img { width: 22px; height: 22px; border-radius: 6px; }
   </style>
 </head>
 <body>
@@ -95,7 +109,7 @@
     <div><a href="https://github.com/xyro-nyx/sentient-gateway">github.com/xyro-nyx/sentient-gateway ↗</a></div>
   </div>
   <header>
-    <a href="/" class="logo"><div class="logo-icon">S</div><div class="logo-text">THE SENTIENT PROJECT</div></a>
+    <a href="/" class="logo"><img src="assets/avatar-dark.png" alt="Sentient Logo" class="logo-img"><div class="logo-text">THE SENTIENT PROJECT</div></a>
     <nav>
       <a href="https://github.com/xyro-nyx/sentient-gateway" class="nav-btn">Gateway Repo</a>
       <a href="https://github.com/xyro-nyx/sentient-web" class="nav-btn">Web UI</a>
@@ -105,13 +119,18 @@
   </header>
   <main class="container">
     <section class="hero">
-      <div class="hero-badge">✦ ZERO-PAUSE FREE AI GATEWAY · CROSS-PLATFORM &amp; EDGE</div>
-      <h1>Code with <span>NO</span> LIMITS.</h1>
-      <p class="hero-sub">Sentient Gateway unifies 20+ free-tier AI providers behind OpenAI, Anthropic, Responses, and MCP protocols—deployable on <strong>Cloudflare Workers</strong>, <strong>Docker</strong>, <strong>Linux</strong>, <strong>macOS</strong>, <strong>Windows</strong>, <strong>Raspberry Pi</strong>, and <strong>Termux (Android)</strong> with zero external dependencies.</p>
-      <div class="cta-row">
-        <a href="https://github.com/xyro-nyx/sentient-gateway" class="cta-btn">Deploy Sentient Gateway →</a>
-        <a href="https://github.com/xyro-nyx/sentient-gateway/releases" class="sec-btn">v2.1.0 Releases</a>
-        <a href="https://github.com/xyro-nyx/sentient-web" class="sec-btn">Web Frontend</a>
+      <div>
+        <div class="hero-badge">✦ ZERO-PAUSE FREE AI GATEWAY · CROSS-PLATFORM &amp; EDGE</div>
+        <h1>Code with <span>NO</span> LIMITS.</h1>
+        <p class="hero-sub">Sentient Gateway unifies 20+ free-tier AI providers behind OpenAI, Anthropic, Responses, and MCP protocols—deployable on <strong>Cloudflare Workers</strong>, <strong>Docker</strong>, <strong>Linux</strong>, <strong>macOS</strong>, <strong>Windows</strong>, <strong>Raspberry Pi</strong>, and <strong>Termux (Android)</strong> with zero external dependencies.</p>
+        <div class="cta-row">
+          <a href="https://github.com/xyro-nyx/sentient-gateway" class="cta-btn">Deploy Sentient Gateway →</a>
+          <a href="https://github.com/xyro-nyx/sentient-gateway/releases" class="sec-btn">v2.1.0 Releases</a>
+          <a href="https://github.com/xyro-nyx/sentient-web" class="sec-btn">Web Frontend</a>
+        </div>
+      </div>
+      <div class="hero-brand">
+        <img src="assets/logo.png" alt="Sentient — The Sentient Project">
       </div>
     </section>
 
@@ -175,6 +194,7 @@
     </section>
   </main>
   <footer>
+    <div class="footer-brand"><img src="assets/logo-mark.png" alt="Sentient"><span>The Sentient Project</span></div>
     <p>© 2026 <a href="https://github.com/thesentientproject">The Sentient Project</a> · Maintained by <a href="https://github.com/xyro-nyx">Xyro Nyx (@xyro-nyx)</a> · MIT Licensed · <a href="https://github.com/xyro-nyx/sentient-gateway">sentient-gateway</a> · <a href="https://github.com/xyro-nyx/sentient-web">sentient-web</a></p>
   </footer>
   <script>
