@@ -4,15 +4,39 @@
   <meta name="google-site-verification" content="j7SbByp1FLYjICGtJVLODKvupIZbQ4LZ1Qbm15NHPms" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sentient Gateway — Free AI Inference API on Cloudflare Workers</title>
-  <meta name="description" content="100% free-tier Cloudflare Workers AI gateway for OpenCode, Claude Code, Codex, Cline & MCP. Features automatic quota auto-swapping, headroom spreading, canary recovery, and deep research.">
-  <meta name="keywords" content="free ai inference, free llm api, cloudflare-workers-ai, sentient gateway, ai gateway, cloudflare workers ai, free llm router, opencode, claude code, codex, mcp server, openrouter free, groq router">
+  <title>Sentient Gateway — Zero-Pause Free AI Inference API &amp; Cross-Platform Router</title>
+  <meta name="description" content="100% free-tier AI inference gateway for Cloudflare Workers, Docker, Linux, macOS, Windows, and Raspberry Pi. Compatible with OpenCode, Claude Code, Codex, Cline &amp; MCP with automatic quota auto-swapping, Warm-Baton headroom spreading, canary recovery, and stream continuation shielding.">
+  <meta name="keywords" content="free ai inference, free llm api, cloudflare workers ai, docker llm gateway, raspberry pi ai gateway, sentient gateway, ai gateway, free llm router, opencode, claude code, codex, mcp server, openrouter free, groq router, xyro nyx">
+  <meta name="author" content="Xyro Nyx (The Sentient Project)">
   <link rel="canonical" href="https://thesentientproject.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="The Sentient Project — Zero-Pause Free AI Gateway">
-  <meta property="og:description" content="Route coding agents through one free Cloudflare Workers gateway with automatic quota auto-swapping, canary recovery, and 18 MCP tools.">
+  <meta property="og:title" content="Sentient Gateway — Zero-Pause Free AI Inference API">
+  <meta property="og:description" content="Deploy everywhere (Cloudflare Workers, Docker, Linux, macOS, Windows, Raspberry Pi). Route OpenCode, Claude Code, Codex &amp; MCP through one resilient free-tier gateway.">
   <meta property="og:url" content="https://thesentientproject.github.io/">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Sentient Gateway",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloudflare Workers, Linux, macOS, Windows, Docker, Raspberry Pi",
+    "softwareVersion": "2.1.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://thesentientproject.github.io/",
+    "codeRepository": "https://github.com/xyro-nyx/sentient-gateway",
+    "author": {
+      "@type": "Person",
+      "name": "Xyro Nyx",
+      "url": "https://github.com/xyro-nyx"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "The Sentient Project",
+      "url": "https://github.com/thesentientproject"
+    }
+  }
+  </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -22,40 +46,42 @@
       --border: rgba(255, 255, 255, 0.08);
     }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
-    .meta-bar { background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); padding: 0.9rem 1.5rem; color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; font-size: 0.9rem; font-weight: 600; }
-    .meta-bar .items { display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+    .meta-bar { background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); padding: 0.85rem 1.5rem; color: white; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; font-size: 0.88rem; font-weight: 600; }
+    .meta-bar .items { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
     .meta-bar a { color: white; text-decoration: none; }
-    header { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    header { max-width: 1040px; margin: 0 auto; padding: 2rem 1.5rem 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
     .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
-    .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: white; }
+    .logo-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; color: white; }
     .logo-text { font-size: 0.85rem; letter-spacing: 0.08em; color: var(--text-muted); font-weight: 700; }
-    nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .nav-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.6rem 1.1rem; border-radius: 10px; font-size: 0.92rem; text-decoration: none; font-weight: 600; }
+    nav { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+    .nav-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 0.55rem 1rem; border-radius: 10px; font-size: 0.9rem; text-decoration: none; font-weight: 600; }
     .nav-btn:hover { background: var(--surface-hover); }
-    .hero { padding: 3.5rem 0 2rem; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 50px; padding: 0.55rem 1.2rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
-    h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.25rem; line-height: 1.08; }
+    .hero { padding: 3.25rem 0 2rem; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 50px; padding: 0.5rem 1.15rem; margin-bottom: 1.4rem; font-size: 0.86rem; color: var(--text-muted); font-weight: 600; }
+    h1 { font-size: clamp(2.4rem, 6.5vw, 4.3rem); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 1.2rem; line-height: 1.08; }
     h1 span { background: linear-gradient(135deg, #8b5cf6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero-sub { font-size: 1.15rem; color: var(--text-muted); max-width: 720px; margin-bottom: 2rem; }
-    .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
-    .cta-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); color: white; padding: 0.95rem 1.75rem; border-radius: 50px; font-size: 1rem; font-weight: 700; text-decoration: none; }
-    .sec-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); color: white; padding: 0.95rem 1.5rem; border-radius: 50px; font-size: 1rem; font-weight: 600; text-decoration: none; }
-    .pills { display: flex; gap: 0.65rem; flex-wrap: wrap; margin: 2.25rem 0; }
-    .pill { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 0.55rem 1.05rem; border-radius: 50px; font-size: 0.9rem; font-weight: 500; }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; margin: 2rem 0 3rem; }
-    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.65rem; position: relative; }
-    .feature-card h3 { font-size: 1.15rem; margin-bottom: 0.45rem; }
-    .feature-card p { color: var(--text-muted); font-size: 0.93rem; }
-    .badge-sm { display: inline-block; margin-bottom: 0.7rem; background: rgba(16, 185, 129, 0.12); color: #10b981; padding: 0.25rem 0.65rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+    .hero-sub { font-size: 1.12rem; color: var(--text-muted); max-width: 760px; margin-bottom: 1.9rem; }
+    .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; align-items: center; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: linear-gradient(135deg, var(--primary-start), var(--primary-end)); color: white; padding: 0.9rem 1.65rem; border-radius: 50px; font-size: 0.98rem; font-weight: 700; text-decoration: none; }
+    .sec-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--border); color: white; padding: 0.9rem 1.4rem; border-radius: 50px; font-size: 0.96rem; font-weight: 600; text-decoration: none; }
+    .pills { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 2rem 0; }
+    .pill { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 0.5rem 1rem; border-radius: 50px; font-size: 0.86rem; font-weight: 500; }
+    .section-title { font-size: 1.4rem; font-weight: 700; margin: 1.5rem 0 1rem; letter-spacing: -0.02em; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.15rem; margin: 1rem 0 2.75rem; }
+    .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; }
+    .feature-card h3 { font-size: 1.1rem; margin-bottom: 0.45rem; }
+    .feature-card p { color: var(--text-muted); font-size: 0.92rem; }
+    .feature-card code { color: #c4b5fd; font-size: 0.86em; }
+    .badge-sm { display: inline-block; margin-bottom: 0.65rem; background: rgba(16, 185, 129, 0.12); color: #10b981; padding: 0.22rem 0.65rem; border-radius: 6px; font-size: 0.76rem; font-weight: 700; }
     .install-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 3rem; }
     .install-header { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-    .install-tabs { display: flex; gap: 0.5rem; margin-right: auto; }
-    .install-tab { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 0.35rem 0.85rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .install-tabs { display: flex; gap: 0.45rem; margin-right: auto; flex-wrap: wrap; }
+    .install-tab { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 0.35rem 0.8rem; border-radius: 8px; cursor: pointer; font-size: 0.84rem; font-weight: 600; }
     .install-tab.active { background: white; color: var(--bg); }
-    .install-copy { background: var(--surface-hover); border: 1px solid var(--border); color: white; padding: 0.35rem 0.85rem; border-radius: 8px; font-size: 0.82rem; cursor: pointer; }
-    .install-body { padding: 1.25rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; overflow-x: auto; white-space: pre; color: #e2e8f0; }
-    footer { padding: 2.5rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.9rem; }
+    .install-copy { background: var(--surface-hover); border: 1px solid var(--border); color: white; padding: 0.38rem 0.9rem; border-radius: 8px; font-size: 0.82rem; cursor: pointer; }
+    .install-body { padding: 1.25rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; overflow-x: auto; white-space: pre; color: #e2e8f0; }
+    footer { padding: 2.25rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.9rem; }
     footer a { color: white; text-decoration: none; font-weight: 600; }
   </style>
 </head>
@@ -64,62 +90,99 @@
     <div class="items">
       <span>100% Free-Only Policy</span>
       <span>•</span>
-      <span>OpenCode / Claude Code / Codex / MCP</span>
-      <span>•</span>
-      <span>Cloudflare Workers Edge</span>
+      <span>Linux · macOS · Windows · Docker · Raspberry Pi · Cloudflare Workers</span>
     </div>
     <div><a href="https://github.com/xyro-nyx/sentient-gateway">github.com/xyro-nyx/sentient-gateway ↗</a></div>
   </div>
   <header>
-    <a href="/" class="logo"><div class="logo-icon">S</div><div class="logo-text">SENTIENT GATEWAY</div></a>
+    <a href="/" class="logo"><div class="logo-icon">S</div><div class="logo-text">THE SENTIENT PROJECT</div></a>
     <nav>
       <a href="https://github.com/xyro-nyx/sentient-gateway" class="nav-btn">Gateway Repo</a>
       <a href="https://github.com/xyro-nyx/sentient-web" class="nav-btn">Web UI</a>
-      <a href="https://github.com/xyro-nyx" class="nav-btn">GitHub Profile</a>
+      <a href="https://github.com/thesentientproject" class="nav-btn">Organization</a>
+      <a href="https://github.com/xyro-nyx" class="nav-btn">@xyro-nyx</a>
     </nav>
   </header>
   <main class="container">
     <section class="hero">
-      <div class="hero-badge">✦ ZERO-PAUSE AI GATEWAY FOR CODING AGENTS &amp; MCP</div>
+      <div class="hero-badge">✦ ZERO-PAUSE FREE AI GATEWAY · CROSS-PLATFORM &amp; EDGE</div>
       <h1>Code with <span>NO</span> LIMITS.</h1>
-      <p class="hero-sub">Sentient Gateway runs on Cloudflare Workers across 20+ free AI providers with automatic pinned-model auto-swapping, Warm-Baton headroom spreading, 10-minute Cron Canary recovery, and 18 built-in MCP tools.</p>
+      <p class="hero-sub">Sentient Gateway unifies 20+ free-tier AI providers behind OpenAI, Anthropic, Responses, and MCP protocols—deployable on <strong>Cloudflare Workers</strong>, <strong>Docker</strong>, <strong>Linux</strong>, <strong>macOS</strong>, <strong>Windows</strong>, and <strong>Raspberry Pi</strong> with zero external dependencies.</p>
       <div class="cta-row">
-        <a href="https://github.com/xyro-nyx/sentient-gateway" class="cta-btn">Deploy Free Gateway →</a>
-        <a href="https://github.com/xyro-nyx/sentient-gateway/releases" class="sec-btn">v2.0.0 Releases</a>
+        <a href="https://github.com/xyro-nyx/sentient-gateway" class="cta-btn">Deploy Sentient Gateway →</a>
+        <a href="https://github.com/xyro-nyx/sentient-gateway/releases" class="sec-btn">v2.1.0 Releases</a>
+        <a href="https://github.com/xyro-nyx/sentient-web" class="sec-btn">Web Frontend</a>
       </div>
     </section>
+
     <div class="pills">
-      <span class="pill">Zero-429 Auto-Swap</span>
-      <span class="pill">Warm-Baton Spreader</span>
+      <span class="pill">Zero-429 Model Auto-Swap</span>
+      <span class="pill">Warm-Baton Headroom Spreader</span>
+      <span class="pill">10-Min Cron Canary Healer</span>
+      <span class="pill">Adaptive Runway Stretcher</span>
       <span class="pill">Stream Continuation Shield</span>
-      <span class="pill">Deep Research &amp; Repo-Map</span>
-      <span class="pill">Artifacts Canvas UI</span>
+      <span class="pill">OpenCode · Claude Code · Codex · MCP</span>
     </div>
+
+    <h2 class="section-title">Resilient Architecture &amp; Cross-Platform Runtime</h2>
     <section class="features">
-      <div class="feature-card"><span class="badge-sm">Zero-Pause Routing</span><h3>Automatic Failover</h3><p>Swaps exhausted models seamlessly behind virtual IDs like <code>gateway-coder</code> and rotates multiple API keys automatically.</p></div>
-      <div class="feature-card"><span class="badge-sm">Canary Healer</span><h3>Self-Recovering Quotas</h3><p>Cloudflare Cron probes parked models every 10 minutes and restores buckets immediately when quotas refill.</p></div>
-      <div class="feature-card"><span class="badge-sm">Agent Ready</span><h3>MCP, Subagents &amp; Spec Flows</h3><p>Speaks OpenAI, Anthropic, Responses, and remote MCP with checkpoints, rewind, and coding-tool compression.</p></div>
+      <div class="feature-card">
+        <span class="badge-sm">Zero-Pause Routing</span>
+        <h3>Automatic Model Swap</h3>
+        <p>Transparently swaps exhausted pinned models behind stable virtual aliases (<code>gateway-coder</code>, <code>gateway-agent</code>, <code>gateway-fast</code>, <code>auto</code>) with <code>X-Gateway-Model-Swapped</code> transparency headers.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge-sm">Warm-Baton + Canary</span>
+        <h3>Self-Healing Quota Pools</h3>
+        <p>Balances requests via <code>x-ratelimit-*</code> headroom before hitting <code>429</code>, and probes parked buckets every 10 minutes via Cron or local scheduler.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge-sm">Adaptive Shield</span>
+        <h3>Compaction &amp; Stream Guard</h3>
+        <p>Tightens turn compaction &amp; tool selection caps automatically under pressure, and stitches SSE streams cleanly across <code>length</code> cutoffs.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge-sm">Coding-Agent Native</span>
+        <h3>OpenAI, Anthropic &amp; MCP</h3>
+        <p>Speaks <code>/v1/chat/completions</code>, <code>/v1/messages</code>, <code>/v1/responses</code>, and <code>/mcp</code> (<code>18</code> tools) with client auto-sync (<code>/v1/sync/clients</code>), Deep Research &amp; <code>/app</code> Studio UI.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge-sm">Deploy Anywhere</span>
+        <h3>Docker, Desktop, Pi &amp; Edge</h3>
+        <p>Zero third-party npm packages on Node.js 18+. Ships with multi-arch <code>Dockerfile</code> (<code>amd64</code>/<code>arm64</code>/<code>armv7</code>), Windows/macOS CLI setup, and Linux/Raspberry Pi <code>systemd</code> unit.</p>
+      </div>
+      <div class="feature-card">
+        <span class="badge-sm">Persistent State</span>
+        <h3>Edge KV &amp; Local KV Shim</h3>
+        <p>Uses Cloudflare KV/D1 in serverless edge mode and atomic disk-backed KV persistence (<code>.data/gateway-kv.json</code>) when self-hosted.</p>
+      </div>
     </section>
+
+    <h2 class="section-title">Deploy in One Minute</h2>
     <section class="install-card">
       <div class="install-header">
         <div class="install-tabs">
-          <button class="install-tab active" onclick="showTab(0)">Deploy</button>
-          <button class="install-tab" onclick="showTab(1)">Curl</button>
-          <button class="install-tab" onclick="showTab(2)">Autopilot</button>
+          <button class="install-tab active" onclick="showTab(0)">Docker</button>
+          <button class="install-tab" onclick="showTab(1)">Linux / macOS / RPi</button>
+          <button class="install-tab" onclick="showTab(2)">Windows</button>
+          <button class="install-tab" onclick="showTab(3)">Cloudflare Workers</button>
+          <button class="install-tab" onclick="showTab(4)">Curl / Autopilot</button>
         </div>
-        <button class="install-copy" onclick="copySnippet()">Copy</button>
+        <button class="install-copy" id="copyBtn" onclick="copySnippet()">Copy</button>
       </div>
       <pre class="install-body" id="snippet"></pre>
     </section>
   </main>
   <footer>
-    <p>© 2026 The Sentient Project · MIT Licensed · <a href="https://github.com/xyro-nyx/sentient-gateway">sentient-gateway</a> · <a href="https://github.com/xyro-nyx/sentient-web">sentient-web</a></p>
+    <p>© 2026 <a href="https://github.com/thesentientproject">The Sentient Project</a> · Maintained by <a href="https://github.com/xyro-nyx">Xyro Nyx (@xyro-nyx)</a> · MIT Licensed · <a href="https://github.com/xyro-nyx/sentient-gateway">sentient-gateway</a> · <a href="https://github.com/xyro-nyx/sentient-web">sentient-web</a></p>
   </footer>
   <script>
     const snippets = [
-      "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\ncp .env.example .env\nnpm run bundle && npm run test:unit\nnode scripts/deploy-and-backup.mjs",
-      "curl https://YOUR-WORKER.workers.dev/v1/chat/completions \\\n  -H \"Authorization: Bearer YOUR_GATEWAY_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\":\"gateway-coder\",\"messages\":[{\"role\":\"user\",\"content\":\"Hello\"}]}'",
-      "node scripts/model-autopilot.mjs --canary --sync-opencode"
+      "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\ncp .env.example .env\ndocker compose up -d --build",
+      "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup\nHOST=0.0.0.0 PORT=8787 npm run serve",
+      "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup\n$env:HOST=\"127.0.0.1\"; $env:PORT=\"8787\"; npm run serve",
+      "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup\nnpm run deploy:cf",
+      "curl https://YOUR-GATEWAY-URL/v1/chat/completions \\\n  -H \"Authorization: Bearer YOUR_GATEWAY_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\":\"gateway-coder\",\"messages\":[{\"role\":\"user\",\"content\":\"Write a TypeScript retry helper\"}]}'\n\n# Sync OpenCode automatically:\nnode scripts/model-autopilot.mjs --canary --sync-opencode"
     ];
     let cur = 0;
     function showTab(i) {
@@ -129,6 +192,11 @@
     }
     function copySnippet() {
       navigator.clipboard?.writeText(snippets[cur]);
+      const btn = document.getElementById("copyBtn");
+      if (btn) {
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+      }
     }
     showTab(0);
   </script>
