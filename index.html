@@ -32,7 +32,7 @@
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://thesentientproject.github.io/",
     "image": "https://thesentientproject.github.io/assets/og-image.png",
-    "codeRepository": "https://github.com/xyro-nyx/sentient-gateway",
+    "codeRepository": "https://github.com/xyro-nyx/sentient",
     "author": {
       "@type": "Person",
       "name": "Xyro Nyx",
@@ -106,13 +106,13 @@
       <span>•</span>
       <span>Linux · macOS · Windows · Docker · Raspberry Pi · Termux · Cloudflare Workers</span>
     </div>
-    <div><a href="https://github.com/xyro-nyx/sentient-gateway">github.com/xyro-nyx/sentient-gateway ↗</a></div>
+    <div><a href="https://github.com/xyro-nyx/sentient/tree/main/gateway">github.com/xyro-nyx/sentient ↗</a></div>
   </div>
   <header>
     <a href="/" class="logo"><img src="assets/avatar-dark.png" alt="Sentient Logo" class="logo-img"><div class="logo-text">THE SENTIENT PROJECT</div></a>
     <nav>
-      <a href="https://github.com/xyro-nyx/sentient-gateway" class="nav-btn">Gateway Repo</a>
-      <a href="https://github.com/xyro-nyx/sentient-web" class="nav-btn">Web UI</a>
+      <a href="https://github.com/xyro-nyx/sentient/tree/main/gateway" class="nav-btn">Gateway Repo</a>
+      <a href="https://github.com/xyro-nyx/sentient/tree/main/web" class="nav-btn">Web UI</a>
       <a href="https://github.com/thesentientproject" class="nav-btn">Organization</a>
       <a href="https://github.com/xyro-nyx" class="nav-btn">@xyro-nyx</a>
     </nav>
@@ -124,9 +124,9 @@
         <h1>Code with <span>NO</span> LIMITS.</h1>
         <p class="hero-sub">Sentient Gateway unifies 20+ free-tier AI providers behind OpenAI, Anthropic, Responses, and MCP protocols—deployable on <strong>Cloudflare Workers</strong>, <strong>Docker</strong>, <strong>Linux</strong>, <strong>macOS</strong>, <strong>Windows</strong>, <strong>Raspberry Pi</strong>, and <strong>Termux (Android)</strong> with zero external dependencies.</p>
         <div class="cta-row">
-          <a href="https://github.com/xyro-nyx/sentient-gateway" class="cta-btn">Deploy Sentient Gateway →</a>
-          <a href="https://github.com/xyro-nyx/sentient-gateway/releases" class="sec-btn">v2.1.0 Releases</a>
-          <a href="https://github.com/xyro-nyx/sentient-web" class="sec-btn">Web Frontend</a>
+          <a href="https://github.com/xyro-nyx/sentient/tree/main/gateway" class="cta-btn">Deploy Sentient Gateway →</a>
+          <a href="https://github.com/xyro-nyx/sentient/releases" class="sec-btn">v2.1.0 Releases</a>
+          <a href="https://github.com/xyro-nyx/sentient/tree/main/web" class="sec-btn">Web Frontend</a>
         </div>
       </div>
       <div class="hero-brand">
@@ -195,15 +195,15 @@
   </main>
   <footer>
     <div class="footer-brand"><img src="assets/logo-mark.png" alt="Sentient"><span>The Sentient Project</span></div>
-    <p>© 2026 <a href="https://github.com/thesentientproject">The Sentient Project</a> · Maintained by <a href="https://github.com/xyro-nyx">Xyro Nyx (@xyro-nyx)</a> · MIT Licensed · <a href="https://github.com/xyro-nyx/sentient-gateway">sentient-gateway</a> · <a href="https://github.com/xyro-nyx/sentient-web">sentient-web</a></p>
+    <p>© 2026 <a href="https://github.com/thesentientproject">The Sentient Project</a> · Maintained by <a href="https://github.com/xyro-nyx">Xyro Nyx (@xyro-nyx)</a> · MIT Licensed · <a href="https://github.com/xyro-nyx/sentient/tree/main/gateway">sentient</a> · <a href="https://github.com/xyro-nyx/sentient/tree/main/web">web</a></p>
   </footer>
   <script>
     const snippets = [
-      "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\ncp .env.example .env\ndocker compose up -d --build",
-      "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup\nHOST=0.0.0.0 PORT=8787 npm run serve",
-      "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup\n$env:HOST=\"127.0.0.1\"; $env:PORT=\"8787\"; npm run serve",
-      "pkg install -y nodejs git\ngit clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup && npm run serve\n# Deploy to Cloudflare from Termux without wrangler native binaries:\nnpm run deploy:cf",
-      "git clone https://github.com/xyro-nyx/sentient-gateway.git\ncd sentient-gateway\nnpm run setup\nnpm run deploy:cf",
+      "git clone https://github.com/xyro-nyx/sentient.git\ncd sentient/gateway\ncp .env.example .env\ndocker compose up -d --build",
+      "git clone https://github.com/xyro-nyx/sentient.git\ncd sentient/gateway\nnpm run setup\nHOST=0.0.0.0 PORT=8787 npm run serve",
+      "git clone https://github.com/xyro-nyx/sentient.git\ncd sentient/gateway\nnpm run setup\n$env:HOST=\"127.0.0.1\"; $env:PORT=\"8787\"; npm run serve",
+      "pkg install -y nodejs git\ngit clone https://github.com/xyro-nyx/sentient.git\ncd sentient/gateway\nnpm run setup && npm run serve\n# Deploy to Cloudflare from Termux without wrangler native binaries:\nnpm run deploy:cf",
+      "git clone https://github.com/xyro-nyx/sentient.git\ncd sentient/gateway\nnpm run setup\nnpm run deploy:cf",
       "curl https://YOUR-GATEWAY-URL/v1/chat/completions \\\n  -H \"Authorization: Bearer YOUR_GATEWAY_TOKEN\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"model\":\"gateway-coder\",\"messages\":[{\"role\":\"user\",\"content\":\"Write a TypeScript retry helper\"}]}'\n\n# Sync OpenCode automatically:\nnode scripts/model-autopilot.mjs --canary --sync-opencode"
     ];
     let cur = 0;
