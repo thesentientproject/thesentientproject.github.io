@@ -122,8 +122,8 @@
     .trust-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--border); }
     .trust-row span { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.87rem; font-weight: 500; color: var(--muted); }
     .trust-row svg { color: var(--cyan); flex: none; }
-    .hero-visual { position: relative; }
-    .hero-panel { border: 1px solid var(--border-strong); border-radius: 26px; padding: 10px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015)); box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 70px rgba(99, 102, 241, 0.22); line-height: 0; }
+    .hero-visual { position: relative; perspective: 900px; }
+    .hero-panel { border: 1px solid var(--border-strong); border-radius: 26px; padding: 10px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015)); box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 70px rgba(99, 102, 241, 0.22); line-height: 0; transition: transform .3s ease-out; will-change: transform; }
     .hero-panel img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 18px; }
     .hero-chip { position: absolute; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.9rem; border-radius: 999px; background: rgba(13, 15, 30, 0.88); border: 1px solid var(--border-strong); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 0.8rem; font-weight: 600; color: var(--text); box-shadow: 0 14px 36px rgba(0,0,0,0.45); line-height: 1.2; }
     .hero-chip .cdot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex: none; }
@@ -155,7 +155,9 @@
     .flow-box p { color: var(--muted); font-size: 0.88rem; }
     .flow-box .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
     .flow-box .tag { font-size: 0.76rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 999px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--muted); }
-    .flow-gateway { border-color: rgba(167, 139, 250, 0.5); background: linear-gradient(180deg, rgba(124,58,237,0.14), rgba(6,182,212,0.05)); box-shadow: 0 18px 48px rgba(99,102,241,0.22); }
+    @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    .flow-gateway { border: 1.5px solid transparent; background: linear-gradient(180deg, rgba(124,58,237,0.16), rgba(6,182,212,0.06)) padding-box, conic-gradient(from var(--angle, 0deg), #a78bfa, #22d3ee, rgba(167,139,250,0.35), #7c3aed, #a78bfa) border-box; box-shadow: 0 18px 48px rgba(99,102,241,0.22); animation: gateway-angle 7s linear infinite; }
+    @keyframes gateway-angle { to { --angle: 360deg; } }
     .flow-gateway .tag { color: #c4b5fd; border-color: rgba(167,139,250,0.35); background: rgba(124,58,237,0.14); }
     .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--cyan); font-size: 1.4rem; font-weight: 700; }
 
@@ -219,12 +221,19 @@
       .footer-grid { grid-template-columns: 1fr; }
       .brand-sub { display: none; }
     }
+    /* Scroll reveal — armed only when JS runs (html.js), so content is never hidden without JS */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
       .btn:hover, .feature-card:hover { transform: none; }
+      .flow-gateway { animation: none; }
+      .js .reveal { opacity: 1; transform: none; }
     }
   </style>
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -254,7 +263,7 @@
     <div class="container">
       <!-- Hero -->
       <section class="hero">
-        <div>
+        <div class="reveal">
           <div class="eyebrow"><span class="dot" aria-hidden="true"></span>ZERO-PAUSE FREE AI GATEWAY</div>
           <h1>Every free AI model, behind <span class="grad">one resilient gateway.</span></h1>
           <p class="hero-sub">Sentient unifies <strong>20+ free-tier providers</strong> behind OpenAI, Anthropic, Responses, and MCP — deployable on <strong>Cloudflare Workers, Docker, Linux, macOS, Windows, Raspberry Pi, and Termux</strong> with zero external dependencies.</p>
@@ -271,7 +280,7 @@
             <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>18 MCP tools, zero pause</span>
           </div>
         </div>
-        <div class="hero-visual">
+        <div class="hero-visual reveal">
           <div class="hero-panel">
             <img src="assets/logo-384.png" srcset="assets/logo-384.png 384w, assets/logo-768.png 768w, assets/logo.png?v=2 960w" sizes="(max-width: 940px) 420px, 380px" alt="Sentient logo — The Sentient Project" width="960" height="960" fetchpriority="high">
           </div>
@@ -281,7 +290,7 @@
       </section>
 
       <!-- Platforms -->
-      <section class="block" id="platforms">
+      <section class="block reveal" id="platforms">
         <p class="section-eyebrow">Runs everywhere</p>
         <h2 class="section-title">Deploy once, run on any platform</h2>
         <p class="section-sub">Pure Node.js 18+ with zero third-party runtime dependencies — the same gateway core on edge, server, desktop, single-board, and phone.</p>
@@ -297,7 +306,7 @@
       </section>
 
       <!-- How it works -->
-      <section class="block" id="how">
+      <section class="block reveal" id="how">
         <p class="section-eyebrow">How it works</p>
         <h2 class="section-title">Live in three steps</h2>
         <p class="section-sub">No accounts to fund, no cards to add. Stand up the gateway, point your coding agent at it, and it keeps routing through free tiers on its own.</p>
@@ -324,7 +333,7 @@
       </section>
 
       <!-- Architecture -->
-      <section class="block" id="architecture" aria-label="Architecture">
+      <section class="block reveal" id="architecture" aria-label="Architecture">
         <div class="flow">
           <div class="flow-box">
             <h3>Your coding agents</h3>
@@ -353,7 +362,7 @@
       </section>
 
       <!-- Features -->
-      <section class="block" id="features">
+      <section class="block reveal" id="features">
         <p class="section-eyebrow">Resilient by design</p>
         <h2 class="section-title">Architecture that never pauses</h2>
         <p class="section-sub">Quota-aware routing, self-healing pools, and stream protection — built for free tiers that rate-limit hard.</p>
@@ -392,7 +401,7 @@
       </section>
 
       <!-- Install -->
-      <section class="block" id="install">
+      <section class="block reveal" id="install">
         <p class="section-eyebrow">Get started</p>
         <h2 class="section-title">Deploy in one minute</h2>
         <p class="section-sub">Pick your platform — every path ends at the same gateway, ready for your coding agent.</p>
@@ -415,7 +424,7 @@
       </section>
 
       <!-- Final CTA -->
-      <section class="block">
+      <section class="block reveal">
         <div class="cta-band">
           <h2>Deploy your gateway in one minute.</h2>
           <p>Free models only, zero pause, on the hardware you already have — from Cloudflare's edge to a phone in your pocket.</p>
@@ -504,6 +513,34 @@
         showTab(next);
       });
     });
+    // Scroll reveal (progressive enhancement — content is visible without JS)
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealEls = document.querySelectorAll(".reveal");
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("in"));
+    } else {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      revealEls.forEach((el) => revealObserver.observe(el));
+    }
+    // Gentle hero tilt — fine pointers only, disabled with reduced motion
+    const heroVisual = document.querySelector(".hero-visual");
+    const heroPanel = document.querySelector(".hero-panel");
+    if (heroVisual && heroPanel && !reducedMotion && window.matchMedia("(pointer: fine)").matches) {
+      heroVisual.addEventListener("pointermove", (e) => {
+        const rect = heroVisual.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        heroPanel.style.transform = "rotateX(" + (-py * 5).toFixed(2) + "deg) rotateY(" + (px * 6).toFixed(2) + "deg)";
+      });
+      heroVisual.addEventListener("pointerleave", () => { heroPanel.style.transform = ""; });
+    }
     showTab(0);
   </script>
 </body>
