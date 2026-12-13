@@ -133,13 +133,12 @@
     .hero-panel { border: 1px solid var(--border-strong); border-radius: 26px; padding: 10px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.015)); box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 70px rgba(99, 102, 241, 0.22); line-height: 0; transition: transform .3s ease-out; will-change: transform; animation: neon-panel 3.4s ease-in-out infinite alternate; }
     @keyframes neon-panel { from { box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 34px rgba(139, 92, 246, 0.38); } to { box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 66px rgba(34, 211, 238, 0.42), 0 0 26px rgba(139, 92, 246, 0.38); } }
     .hero-panel img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; display: block; border-radius: 18px; }
-    .hero-chip { position: absolute; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.9rem; border-radius: 999px; background: rgba(13, 15, 30, 0.88); border: 1px solid var(--border-strong); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 0.8rem; font-weight: 600; color: var(--text); box-shadow: 0 14px 36px rgba(0,0,0,0.45); line-height: 1.2; animation: chip-glow 3s ease-in-out infinite alternate, chip-float 3.8s ease-in-out infinite alternate; }
+    .hero-chip { position: absolute; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0.9rem; border-radius: 999px; background: rgba(13, 15, 30, 0.88); border: 1px solid var(--border-strong); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 0.8rem; font-weight: 600; color: var(--text); box-shadow: 0 14px 36px rgba(0,0,0,0.45); line-height: 1.2; animation: chip-glow 3s ease-in-out infinite alternate; }
     @keyframes chip-glow { from { box-shadow: 0 14px 36px rgba(0,0,0,0.45), 0 0 12px rgba(34, 211, 238, 0.18); } to { box-shadow: 0 14px 36px rgba(0,0,0,0.45), 0 0 26px rgba(34, 211, 238, 0.4); } }
-    @keyframes chip-float { from { transform: translateY(0); } to { transform: translateY(-5px); } }
     .hero-chip .cdot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); flex: none; box-shadow: 0 0 10px rgba(34, 211, 238, 0.8); animation: cdot-pulse 1.8s ease-in-out infinite alternate; }
     @keyframes cdot-pulse { from { opacity: 1; } to { opacity: 0.55; } }
     .hero-chip-1 { left: -1.2rem; bottom: 2.2rem; }
-    .hero-chip-2 { right: -0.8rem; top: 2rem; animation-duration: 3.6s, 4.6s; animation-delay: -1.5s, -2s; }
+    .hero-chip-2 { right: -0.8rem; top: 2rem; animation-duration: 3.6s; animation-delay: -1.5s; }
     .hero-chip-2 .cdot { background: var(--violet); }
 
     /* ---------- Sections ---------- */
@@ -488,11 +487,13 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 <a href="https://github.com/thesentientproject">The Sentient Project</a> · MIT Licensed</span>
-        <span>Maintained by <a href="https://github.com/xyro-nyx">Xyro Nyx</a> · <span class="mono">sentient v2.1.0</span></span>
+        <span>Maintained by <a href="https://github.com/xyro-nyx">Xyro Nyx</a> · Animations by <a href="https://github.com/juliannelson/anime" target="_blank" rel="noopener">Anime.js</a> (MIT) · <span class="mono">sentient v2.1.0</span></span>
       </div>
     </div>
   </footer>
 
+  <!-- Anime.js v3.2.2 (MIT License) — https://github.com/juliannelson/anime — via jsDelivr CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
   <script>
     const snippets = [
       "git clone https://github.com/xyro-nyx/sentient.git\ncd sentient/gateway\ncp .env.example .env\ndocker compose up -d --build",
@@ -556,6 +557,47 @@
         heroPanel.style.transform = "rotateX(" + (-py * 5).toFixed(2) + "deg) rotateY(" + (px * 6).toFixed(2) + "deg)";
       });
       heroVisual.addEventListener("pointerleave", () => { heroPanel.style.transform = ""; });
+    }
+    // Anime.js (MIT) motion — progressive enhancement: CSS fallbacks stay active if CDN unreachable
+    if (!reducedMotion && window.anime) {
+      anime({
+        targets: ".hero .eyebrow, .hero h1, .hero-sub, .hero .cta-row, .hero .trust-row",
+        opacity: [0, 1],
+        translateY: [18, 0],
+        duration: 750,
+        delay: anime.stagger(90),
+        easing: "easeOutCubic",
+        complete: function (anim) {
+          anim.animatables.forEach(function (a) { a.target.style.opacity = ""; a.target.style.transform = ""; });
+        }
+      });
+      const panel = document.querySelector(".hero-panel");
+      if (panel) {
+        panel.style.transition = "none";
+        anime({
+          targets: panel,
+          opacity: [0, 1],
+          scale: [0.97, 1],
+          translateY: [12, 0],
+          duration: 900,
+          easing: "easeOutCubic",
+          complete: function () { panel.style.opacity = ""; panel.style.transform = ""; panel.style.transition = ""; }
+        });
+        panel.style.animation = "none";
+        anime({
+          targets: panel,
+          boxShadow: [
+            "0 30px 80px rgba(0,0,0,0.55), 0 0 34px rgba(139,92,246,0.38), 0 0 0px rgba(34,211,238,0)",
+            "0 30px 80px rgba(0,0,0,0.55), 0 0 26px rgba(139,92,246,0.38), 0 0 66px rgba(34,211,238,0.42)"
+          ],
+          duration: 1700,
+          direction: "alternate",
+          loop: true,
+          easing: "easeInOutSine"
+        });
+      }
+      anime({ targets: ".hero-chip-1", translateY: [0, -6], duration: 2100, direction: "alternate", loop: true, easing: "easeInOutSine" });
+      anime({ targets: ".hero-chip-2", translateY: [0, -5], duration: 2600, delay: 400, direction: "alternate", loop: true, easing: "easeInOutSine" });
     }
     showTab(0);
   </script>
